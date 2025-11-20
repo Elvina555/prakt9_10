@@ -1,0 +1,120 @@
+﻿<Page x:Class="prakt8.Pages.Registrasion"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:prakt8.Pages"
+      mc:Ignorable="d"
+      xmlns:validators="clr-namespace:prakt8.ValidationRules"
+      Title="Registrasion" Background="{DynamicResource WindowBackground}" Height="615" Width="836">
+
+    <Grid Background="{DynamicResource WindowBackground}">
+        <StackPanel Style="{StaticResource StackPanelRegistrationStyle}">
+            <TextBlock Text="Регистрация врача" Style="{StaticResource PageTitle}"/>
+            <TextBlock Text="Фамилия:" Style="{StaticResource Label}"/>
+            <TextBox Style="{StaticResource TextInput}" x:Name="LastNameTextBox">
+                <TextBox.Text>
+                    <Binding Path="LastName" 
+                             Mode="TwoWay"
+                             UpdateSourceTrigger="PropertyChanged">
+                        <Binding.ValidationRules>
+                            <validators:NameValidRule/>
+                        </Binding.ValidationRules>
+                    </Binding>
+                </TextBox.Text>
+            </TextBox>
+            <ItemsControl ItemsSource="{Binding ElementName=LastNameTextBox, Path=(Validation.Errors)}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding ErrorContent}" Style="{StaticResource ErrorStyle}"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <TextBlock Text="Имя:" Style="{StaticResource Label}"/>
+            <TextBox Style="{StaticResource TextInput}" x:Name="NameTextBox">
+                <TextBox.Text>
+                    <Binding Path="FirstName" 
+                             Mode="TwoWay"
+                             UpdateSourceTrigger="PropertyChanged">
+                        <Binding.ValidationRules>
+                            <validators:NameValidRule/>
+                        </Binding.ValidationRules>
+                    </Binding>
+                </TextBox.Text>
+            </TextBox>
+            <ItemsControl ItemsSource="{Binding ElementName=NameTextBox, Path=(Validation.Errors)}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding ErrorContent}" Style="{StaticResource ErrorStyle}"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <TextBlock Text="Отчество:" Style="{StaticResource Label}"/>
+            <TextBox Style="{StaticResource TextInput}" x:Name="MidnameTextBox">
+                <TextBox.Text>
+                    <Binding Path="MiddleName" 
+                             Mode="TwoWay"
+                             UpdateSourceTrigger="PropertyChanged">
+                        <Binding.ValidationRules>
+                            <validators:NameValidRule/>
+                        </Binding.ValidationRules>
+                    </Binding>
+                </TextBox.Text>
+            </TextBox>
+            <ItemsControl ItemsSource="{Binding ElementName=MidnameTextBox, Path=(Validation.Errors)}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding ErrorContent}" Style="{StaticResource ErrorStyle}"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <TextBlock Text="Специальность:" Style="{StaticResource Label}"/>
+            <TextBox Style="{StaticResource TextInput}" x:Name="SpecTextBox">
+                <TextBox.Text>
+                    <Binding Path="Specialty" 
+                             Mode="TwoWay"
+                             UpdateSourceTrigger="PropertyChanged">
+                        <Binding.ValidationRules>
+                            <validators:NameValidRule/>
+                        </Binding.ValidationRules>
+                    </Binding>
+                </TextBox.Text>
+            </TextBox>
+
+            <ItemsControl ItemsSource="{Binding ElementName=SpecTextBox, Path=(Validation.Errors)}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding ErrorContent}" Style="{StaticResource ErrorStyle}"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <TextBlock Text="Пароль:" Style="{StaticResource Label}"/>
+            <PasswordBox x:Name="PasswordBox" Style="{StaticResource PasswordBoxStyle}"/>
+            <ItemsControl x:Name="PasswordErrorText" Visibility="Collapsed">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding}" Style="{StaticResource ErrorStyle}"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <TextBlock Text="Подтверждение пароля:" Style="{StaticResource Label}"/>
+            <PasswordBox x:Name="ConfirmPasswordBox" Style="{StaticResource PasswordBoxStyle}"/>
+            <ItemsControl x:Name="ConfirmPasswordErrorText" Visibility="Collapsed">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding}" Style="{StaticResource ErrorStyle}"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <StackPanel Style="{StaticResource StackPanelBaseStyle}">
+                <Button Content="Зарегистрироваться" Style="{StaticResource SuccessButton}" Click="RegisterButton_Click"/>
+                <Button Content="Назад" Style="{StaticResource PrimaryButton}" Click="BackButton_Click"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Page>

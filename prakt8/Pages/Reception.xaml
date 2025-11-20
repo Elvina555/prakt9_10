@@ -1,0 +1,60 @@
+﻿<Page x:Class="prakt8.Pages.Reception"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:prakt8.Pages"
+      xmlns:converters="clr-namespace:prakt8.Converters"
+      mc:Ignorable="d"
+      Title="Reception" Background="{DynamicResource WindowBackground}" Height="767" Width="856">
+    <Page.Resources>
+        <converters:AgeConverter x:Key="AgeConverter"/>
+        <converters:DaysConverter x:Key="DaysConverter"/>
+        <converters:NumberConvertor x:Key="NumberConverter"/>
+    </Page.Resources>
+
+    <Grid Style="{StaticResource GridStyleReception}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,5">
+            <TextBlock Text="Прием пациента" Style="{DynamicResource PageTitle}"/>
+            <TextBlock x:Name="PatientInfoText" Style="{DynamicResource SectionTitleReception}"/>
+            <TextBlock Text="{Binding BirthDate, Converter={StaticResource AgeConverter}}" Style="{DynamicResource Label}" FontWeight="Bold"/>
+            <TextBlock x:Name="AgeInfoText" Style="{DynamicResource Label}"/>
+            <TextBlock Text="{Binding PhoneNumber, StringFormat='{}{0:7 (###) ###-##-##}', Converter={StaticResource NumberConverter}}" Style="{StaticResource Label}" x:Name="PhoneTextBlock"/>
+        </StackPanel>
+
+        <StackPanel Style="{StaticResource StackPanelReception}">
+            <TextBlock Text="Диагноз:" Style="{DynamicResource Label}"/>
+            <TextBox x:Name="DiagnosisTextBox" Text="{Binding Diagnosis}" Style="{DynamicResource LargeTextInput}"/>
+
+            <TextBlock Text="Рекомендации:" Style="{DynamicResource Label}"/>
+            <TextBox x:Name="RecommendationsTextBox" Text="{Binding Recommendations}" Style="{DynamicResource LargeTextInput}"/>
+
+            <TextBlock Text="{Binding AppointmentStories, Converter={StaticResource DaysConverter}}" Style="{DynamicResource Label}"/>
+
+            <TextBlock Text="История приемов:" Style="{DynamicResource SectionTitle}"/>
+            <ListView x:Name="AppointmentHistoryListView" Style="{DynamicResource DataGrid}">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel>
+                            <TextBlock Text="{Binding Date, StringFormat='Дата: {0:dd.MM.yyyy}'}" FontWeight="SemiBold"/>
+                            <TextBlock Text="{Binding Diagnos, StringFormat='Диагноз: {0}'}" TextWrapping="Wrap"/>
+                            <TextBlock Text="{Binding Recommend, StringFormat='Рекомендации: {0}'}" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+            <StackPanel Style="{DynamicResource StackPanelReception2}" Grid.Row="2">
+                <Button Content="Сохранить прием" Style="{DynamicResource SuccessButton}" Click="SaveAppointmentButton_Click"/>
+                <Button Content="Изменить информацию" Style="{DynamicResource PrimaryButton}" Click="EditPatientButton_Click"/>
+                <Button Content="Назад" Style="{DynamicResource PrimaryButton}" Click="BackButton_Click"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Page>
